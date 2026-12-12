@@ -1,0 +1,17 @@
+{
+  "name": "kook-lite-patch",
+  "version": "4.0.0",
+  "private": true,
+  "description": "KOOK Windows 客户端精简补丁",
+  "scripts": {
+    "test": "node --test test/patch.test.cjs",
+    "build": "node build-exe.cjs",
+    "start": "node cli.cjs"
+  },
+  "dependencies": {
+    "acorn": "8.15.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

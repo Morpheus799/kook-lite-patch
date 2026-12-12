@@ -1,0 +1,10 @@
+{
+  "ads": true,
+  "partners": true,
+  "diagnostics": true,
+  "hardwareSurvey": true,
+  "gameAndMusicPresence": true,
+  "idlePresence": false,
+  "simplifyDiscovery": true,
+  "openFirstServerOnLaunch": true
+}

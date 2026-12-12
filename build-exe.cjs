@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const dir=__dirname,build=path.resolve(process.argv[2]||path.join(dir,'build'));
+const esbuild=require(process.argv[3]?path.resolve(process.argv[3]):'esbuild');
+const assets=Object.fromEntries(['main.js','renderer.js','policy.js','local-modules.js','update-controls.js','options.json'].map(f=>[f,fs.readFileSync(path.join(dir,f),'utf8')]));
+fs.mkdirSync(build,{recursive:true});
+esbuild.buildSync({entryPoints:[path.join(dir,'cli.cjs')],platform:'node',format:'cjs',target:'node22',bundle:true,define:{KL_ASSETS:JSON.stringify(assets)},outfile:path.join(build,'kl.cjs')});
+const output=path.join(dir,'KOOK-Lite.exe');if(fs.existsSync(output))throw Error('Output already exists: '+output);
+const config={main:path.join(build,'kl.cjs'),output,disableExperimentalSEAWarning:true,useCodeCache:false,useSnapshot:false};
+const json=path.join(build,'sea.json');fs.writeFileSync(json,JSON.stringify(config,null,2),'utf8');
+const run=cp.spawnSync(process.execPath,['--build-sea='+json],{cwd:build,windowsHide:true,stdio:'inherit'});if(run.status!==0||!fs.existsSync(output))throw Error('SEA build failed');

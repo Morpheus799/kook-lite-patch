@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+*.exe
+*.zip
+*.asar*
+*.original
+*.kl-tmp
+.kook-lite-v4/
+KOOK-*.md
+*.log
+.env*
+.npmrc
+coverage/

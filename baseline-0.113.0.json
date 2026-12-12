@@ -1,0 +1,420 @@
+{
+  "format": 1,
+  "version": "0.113.0",
+  "entry": "src/bootstrap.js",
+  "sha": "f45e62c48b3afc2eb93e310632c61938f415862e465505bd92f65554676a3d2c",
+  "sentry": "4.17.0",
+  "little": "0.1.5",
+  "web": 88,
+  "refs": 453,
+  "slots": [
+    {
+      "role": "主进程入口",
+      "names": [
+        "src/bootstrap.js"
+      ],
+      "ok": true,
+      "sha": "2a2e1a487f777e558129d4e37e26df4804c3660e6160b32295dee22120a5bc4f"
+    },
+    {
+      "role": "公共请求层",
+      "names": [
+        "src/utils/request.js"
+      ],
+      "ok": true,
+      "sha": "fdfa989ceb28b301308ede1236f7be851b41001249a2a36b3a0f4ee097774181"
+    },
+    {
+      "role": "字节码加载器",
+      "names": [
+        "node_modules/@qwerchuan/little-byte/lib/loader/index.js"
+      ],
+      "ok": true,
+      "sha": "3dc27822c1aa4bdd687fbe01a82ae8cae781e803c86b1fc8630532bd1e963013"
+    },
+    {
+      "role": "Sentry 初始化",
+      "names": [
+        "node_modules/@sentry/electron/main/index.js"
+      ],
+      "ok": true,
+      "sha": "a7aae8f7f3733d6d2340b9e2be7e12333c382024f4193f4c3a6d7df82d731d34"
+    },
+    {
+      "role": "Sentry 离线队列",
+      "names": [
+        "node_modules/@sentry/electron/main/transports/electron-offline-net.js"
+      ],
+      "ok": true,
+      "sha": "0c465f8b72f44d29e708f8228f01fa1ac86e973903b422e35bb4120c3fd567bb"
+    },
+    {
+      "role": "迅游桥接",
+      "names": [
+        "src/browser_native/preload/booster.js"
+      ],
+      "ok": true,
+      "sha": "72d3c28d89fe17d2aab41f04eb106b601da065c2ee5d53c2870b8ce0ac02552c"
+    },
+    {
+      "role": "GGPlay 桥接",
+      "names": [
+        "src/browser_native/preload/ggplay.js"
+      ],
+      "ok": true,
+      "sha": "0fa36f9a40fc830b19b2e319013ff2a786e88c8cb941448a7484ce50c7270fd8"
+    },
+    {
+      "role": "加速器轮询",
+      "names": [
+        "src/controllers/taskList/taskList-client.js"
+      ],
+      "ok": true,
+      "sha": "4e4b3651fd32a17e06ebc4ba3b91951111b509e00cd6594541e4474c84f6c444"
+    },
+    {
+      "role": "主页面",
+      "names": [
+        "webapp/build/index.htm"
+      ],
+      "ok": true,
+      "sha": "10daef9d722dc50dbb6c734bd9811b7fd1c6db3a8c4dc50c3c2158dd19b617c5"
+    },
+    {
+      "role": "工具栏",
+      "names": [
+        "webapp/build/toolbar.htm"
+      ],
+      "ok": true,
+      "sha": "2c6151a40600714f50aa4e944b407abe8908808733b294bac2010d832f6f3b28"
+    },
+    {
+      "role": "360 广告页",
+      "names": [
+        "webapp/build/exp/qh.htm"
+      ],
+      "ok": true,
+      "sha": "f0a922a2d5a3fc52496d9ed23613a072002270b20a54975dc74fa7120c6feb1e"
+    },
+    {
+      "role": "实验页",
+      "names": [
+        "webapp/build/exp/index.htm"
+      ],
+      "ok": true,
+      "sha": "68dc9fd8bc4c32c34ac20b076008f93b53769d188e31562cd0480d6f2e616c49"
+    },
+    {
+      "role": "主日志实现",
+      "names": [
+        "webapp/build/static/js/index.c5712d6f.js"
+      ],
+      "ok": true,
+      "sha": "d9c1bd71047c95379f9222ef19787c25b78a1e4561f930b4ee7ad30ca079951a"
+    },
+    {
+      "role": "第二份日志实现",
+      "names": [
+        "webapp/build/static/js/6933.bf2e6d69.js"
+      ],
+      "ok": true,
+      "sha": "eb4b456b30842be4dd31985b9b268e3464c892b10a775a77e2e083f95115fb43"
+    },
+    {
+      "role": "Sentry 渲染初始化块",
+      "names": [
+        "webapp/build/static/js/host-sentry-init.bfe335a8.chunk.js"
+      ],
+      "ok": true,
+      "sha": "8375bbd0ec20b9dadf54c84c10d1050b89cd3c303622c0354b6006437206e2ec"
+    },
+    {
+      "role": "批量 SDK",
+      "names": [
+        "webapp/build/static/js/vendors-e3b0c442.db5a88b4.js"
+      ],
+      "ok": true,
+      "sha": "e5c78a4d4d0ccec973f8a0775e65998112a3d8a5de9746fb428118cfeeccddde"
+    }
+  ],
+  "snippets": {
+    "主页百度脚本": "内联创建",
+    "两处 Logger 起止": true,
+    "页面日志 SDK 注册": true,
+    "页面 Sentry 绑定": true,
+    "迅游初始化": true,
+    "游戏和音乐直接调用": true,
+    "独立画像路径": true,
+    "批量 SDK 发送器": true
+  },
+  "core": [
+    {
+      "key": "log/base",
+      "code": "e3220e9503bae6b7a92d4ffdc65b39e6a5da2d537d7bc506cf337231dd74d048",
+      "shape": "0b5a0bbf3835d348eb9a5d325f6b5d3783919b385714a123d599eb13f1bc4e1b"
+    },
+    {
+      "key": "log/BuriedPoint",
+      "code": "9f7117aad6ec4d7d6a30a76066392e0407d0c2c7df2be9f5b4137f221c4b5d1e",
+      "shape": "16d7562bcac5ddd28b7c149fd41379731246c4e591aa76f82f7c5ada8cf0df87"
+    },
+    {
+      "key": "log/reportLog",
+      "code": "aff33b572b01f51f2b6558c1d8756e80a005935ab7a6051baf0597dd13e181b1",
+      "shape": "4bb054cd68ee2599e393464c2531850efabf6fd6564989a3339ce5e8aa1ecfc7"
+    },
+    {
+      "key": "SentryReport",
+      "code": "ae299ecb9c4b89ef6dd7ab02d4d59069f4557ecf02e6e469b1dbc46a6f6c60e7",
+      "shape": "b3253240f5d7063462f6ab8561ce3976bdfafb8edc7cbb4a0a1042a1742a87d9"
+    },
+    {
+      "key": "browser_native/native/booster",
+      "code": "a51d8724893a1c6bbdf72b8ab1ef761d4adca0e084c2e73458eccc941c1df6bb",
+      "shape": "42219de77fcdaff4f67785934b794367b71926c3a8e3f671224b38b0a91e2d58"
+    },
+    {
+      "key": "browser_native/native/ggplay",
+      "code": "eb0e9a74b9e320929675ae115b113b2ab916f96a0ac1d8a4f9648725424a7e32",
+      "shape": "69da07f2b9905faf0c781c60f7ffa1f443ac46771041e42ca8d60bfd7a30b37f"
+    },
+    {
+      "key": "browser_native/native/GGPlayWin",
+      "code": "d30577368901e6ba49ee502850164a7cc20b05d998c5d36943bad7b3df9d9648",
+      "shape": "2701e504bad69b1feeb5c6a91b823f48e4b0cee09b99f4d82b2611ca291e8c4b"
+    }
+  ],
+  "codes": [
+    "CrashWindow",
+    "CustomBrowser",
+    "OAuthBrowser",
+    "SentryReport",
+    "auto-updater/auto-updater-win",
+    "auto-updater/index",
+    "auto-updater/squirrel-update-win",
+    "bindUpdateEvent",
+    "browser_native/native/GGPlayWin",
+    "browser_native/native/TcaptchaWin",
+    "browser_native/native/audio-ai",
+    "browser_native/native/booster",
+    "browser_native/native/check-fullscreen",
+    "browser_native/native/common-window",
+    "browser_native/native/download-manager",
+    "browser_native/native/game-overlay",
+    "browser_native/native/ggplay",
+    "browser_native/native/index",
+    "browser_native/native/io-hook",
+    "browser_native/native/klee-helper",
+    "browser_native/native/kook-admin",
+    "browser_native/native/kookchannel",
+    "browser_native/native/logger",
+    "browser_native/native/module-update",
+    "browser_native/native/overlay-bootstrap",
+    "browser_native/native/overlay-window",
+    "browser_native/native/pc-inactive",
+    "browser_native/native/performance-log",
+    "browser_native/native/regedit",
+    "browser_native/native/safe-storage",
+    "browser_native/native/screen",
+    "browser_native/native/screen-recording",
+    "browser_native/native/screen-recording/exports",
+    "browser_native/native/screen-recording/ffmpeg",
+    "browser_native/native/screen-recording/file-utils",
+    "browser_native/native/screen-recording/lifecycle",
+    "browser_native/native/screen-recording/segments",
+    "browser_native/native/screen-recording/timeline",
+    "browser_native/native/screenshot",
+    "browser_native/native/setting",
+    "browser_native/native/store",
+    "browser_native/native/system",
+    "browser_native/native/voice-call-panel",
+    "browser_native/native/voicehook",
+    "browser_native/native/volume-control",
+    "browser_native/native/window",
+    "controllers/als/index",
+    "controllers/application/application-elevation-utils",
+    "controllers/application/application-state-machine",
+    "controllers/queues/taskList-queue",
+    "domain-switch/cookie-state",
+    "domain-switch/cookies",
+    "domain-switch/index",
+    "domain-switch/runtime",
+    "domain-switch/selector",
+    "handleSquirrelEvent",
+    "localServerStartError",
+    "log/BuriedPoint",
+    "log/base",
+    "log/createGoliveLogDir",
+    "log/goliveLog",
+    "log/logger",
+    "log/reportLog",
+    "logger/logger",
+    "logger/logger-child-process",
+    "logger/types",
+    "main",
+    "mainWindow",
+    "mini-game/manager",
+    "mini-game/policy",
+    "overlayProcess",
+    "requireModule.native",
+    "screenshot-startup",
+    "storage/localStorage",
+    "storage/setting",
+    "storage/store",
+    "tray/app-tray",
+    "tray/trayWindow",
+    "updateShortcut",
+    "voice-call-panel/FsObserver",
+    "voice-call-panel/icpEvent",
+    "voice-call-panel/inviteStore",
+    "voice-call-panel/overlayWin",
+    "voice-call-panel/rendererEvent",
+    "voice-call-panel/voiceOverlayManager",
+    "whenReadyTask"
+  ],
+  "candidates": [
+    "SentryReport",
+    "browser_native/native/booster",
+    "browser_native/native/ggplay",
+    "browser_native/native/screen",
+    "controllers/queues/taskList-queue",
+    "domain-switch/index",
+    "log/BuriedPoint",
+    "log/base",
+    "log/reportLog",
+    "main",
+    "mainWindow",
+    "requireModule.native",
+    "whenReadyTask"
+  ],
+  "signals": {
+    "paths": [
+      "/api/v2/assets/log",
+      "/api/v2/channels/activity",
+      "/api/v2/games/activity",
+      "/api/v2/games/music-activity",
+      "/api/v2/qos/stream-kit",
+      "/api/v3/activity/1/code",
+      "/api/v3/ad-placement/list",
+      "/api/v3/ad/list",
+      "/api/v3/game/utm-plan-changed",
+      "/api/v3/message/report",
+      "/api/v3/product/xubei-products",
+      "/api/v3/promotion/accept-task",
+      "/api/v3/promotion/console-center",
+      "/api/v3/promotion/first-record-popup-view",
+      "/api/v3/promotion/manual-complete-task",
+      "/api/v3/promotion/ongoing",
+      "/api/v3/promotion/process-end",
+      "/api/v3/promotion/process-start",
+      "/api/v3/promotion/ref-code",
+      "/api/v3/promotion/task",
+      "/api/v3/qos/experience",
+      "/api/v3/security/exchange",
+      "/api/v3/security/report",
+      "/api/v3/user-emoji/collect",
+      "/api/v3/user/report-activity",
+      "/api/v3/user/utm"
+    ],
+    "hosts": [
+      "aeis.alicdn.com",
+      "assets.alicdn.com",
+      "errorlog.kookapp.com.cn",
+      "experience.kookapp.com.cn",
+      "g.alicdn.com",
+      "hm.baidu.com",
+      "log.kookapp.cn",
+      "my.xunyou.com",
+      "sentry.kookapp.cn",
+      "static.mediav.com",
+      "www.baidu.com"
+    ],
+    "flags": [
+      "QH_SSP_AD",
+      "XunyouObject",
+      "[portrait-report]",
+      "getDeviceFeatureHeader",
+      "ggplay-get-status",
+      "installBoosterConfig",
+      "portrait.hardware.cache.v1",
+      "set_sentry_userinfo",
+      "uploadClientLogs",
+      "webLogUploadUrl",
+      "writeXlog",
+      "writeXlogCDN",
+      "writeXlogErrorCDN"
+    ]
+  },
+  "native": {
+    "skipped": 0,
+    "files": {
+      "agora_node_ext.node": "c73bfd1bd89f4e840177340bc9256a2c8c4b27233671e5bdd676582d11b9902d",
+      "agora_rtc_sdk.dll": "30fe00b97c8b94b3ebee62e20d62a236eedcd07ad6d73f4fd32641730d390edb",
+      "agorartcwrapper.dll": "3be183381246af0722daa777862aa2d49976d7e55020bec0e43707f0af092216",
+      "audio_ai_helper.node": "77c4d5f9e2d85e591f92719931aa1a9a5a85e04b9876baab0e57bb4bae90a011",
+      "byteap.dll": "8c04d21f6d29dfd360ece85935d604cdc595fc2bbc10939aaeefd9546f79a163,b395001756e879de41c03e8aec22fe1f9504eaf2e76c3c357b36405795eb3ba7",
+      "bytertc_fdk-aac_extension.dll": "bf0311138ba24a51d2fc75f9c1acf7f8c549898308b5c6471a904eec93e3db74",
+      "bytertc_ffmpeg_audio_extension.dll": "23b58838d361193c35285837db8798cd4d277357dc11395bc6e0c45e702547f3",
+      "bytertc_nico_extension.dll": "9b3f48269df2391baa7d5cda76612b12ce7fc6e4c51b7665db07a3bd012a9a8f",
+      "bytertc_vp8codec_extension.dll": "d0c2f9a939faf624053c9232a9f63af3a9afa92a88e1effee1ff8ad446cf792d",
+      "capture_proxy.dll": "bc41db8ad1ed99d5c9a6b1b422cefe53fe879a01f7940ca6a2430b27ddb96a41",
+      "chuanyu_im_sdk_c.dll": "858dc43f81ec692c02c48c8c117b7ff08e24d42f7089bdc35cca80751a4cf467",
+      "desktop_capture.node": "2589142aa4fad4776c2de25f902fd98dec4f8dad125db82960525378ade97552,5b2621d7c450565d675487a530c433a61dd0ec3c846e595690b9a1349159480d",
+      "desktop_capturer.exe": "b7330d138f1e257226c3904e63a838925bb253de95ce4132b96c13538ae2e358",
+      "electron-sdk.node": "beaefc96b45b375a9eca111d2dfff371ee17d4dd13a4fe7b1936261f964e4152",
+      "fullscreen.node": "9fa6aa24ceeb033ffa3bd9bcb54302a949d18593db0b6ef228006cfbc46dd9ce",
+      "ggplaygame.dll": "c90646afd616dab079e84f925aabbcf4dd3ae7ea7aa65c58a6268c960ebdc0d0",
+      "glfw3.dll": "af4b659874dd0b3a3bc7983ba05835541a069c1e3852fc880a95cb98439b3aaa",
+      "graphics_capture.exe": "531209d17378f36ecfeb08afa1c19c5328840bce8ad21143dd1db053046817f2",
+      "httpsvr.node": "b9915f9c73393b70f4c6af5d16d9eee2dd58fbc2f472766334491afe64ae9b05",
+      "im_sdk.node": "ecee4a96edafa6e5b58cc393859783333b20533fcd3b64c47bdb7bdba5c798d3",
+      "kaiheicapturehelper_x64.exe": "6fe2d4f84c84bc61a443a1f13b2d2789c36a326172604170ceb4816a0f89630f,b9d0350518bbe9c53d9995d556d9aea0e3f0f22b07caecf8808e5b50c5b82901",
+      "kaiheicapturehelper.exe": "1fd66887e23ca7a72cecfbe8f76511a8e8e2bfe5535bfcac13aee89c9a65da95,b2968a8ad05b612f2028d970c567a87318d1acd8e1fb8238cf96ba3d287bdc6d",
+      "kaiheicapturemanager.dll": "4f70b9e87a1877d045cbbd22cac4b453470f8e4c92fae74c50e62464362b5caa,81bcd1b11013f64530104c8bba6d0363d20bba34e5b17ce02c1a46147c5ee6d8",
+      "kaiheimusiccapture_x64.dll": "49f85c0b135c719f562b3f39a2a016db40fd6a056ce096824a735cab50122d2e,9099089293ca623564aae059bfffcd5126c35204507ed4c9eca341c4e706e94e",
+      "kaiheimusiccapture.dll": "1f28d8d467e39f9b429095da9364a24f5f32f1e1e12baa597aec2ddc235d0d83,4c7bc3e70ec41847d2b5a6c85fb1a8c95ce64add00c8415fc0ff4ede764eb32f",
+      "kaiheiprocessaudiocapture.dll": "2224aa014e0574977602685f2c4ee886575dbaff3d685486b7ca3c347bfa82c2,4009156a4654da01e251cf9e15336e56ab307d068a135a5409caa2dcedc18c19",
+      "kaiheiwindowcapture_x64.dll": "080511368c4259d866cfddb7cf1366c6569e8a45034d98c0aae73e41a6ada1d8,0ca38a4d7bd1086a154c17b1f72103d63decc251eb5c5482f2c318e55e85e3f8",
+      "kaiheiwindowcapture.dll": "ec6d95014f0aae68f385e036f71383fc44a74e948f93f85736e45405a089d8fc,ecf26b9a00dd9146522837f3b3ef3b52d58665aae699361fb2e8e0e5601fe603",
+      "kaiheiwinrtcapture.dll": "393d47427b339c0890b64d954fecf5d44a09fe5392ee6a7d7ac549812d0dcdd7,8265dce48df51f9a95677a48d5c44f1e6d3b483d59c7c938a4c395155ec3cb17",
+      "km_event.node": "67cea07171a069bea66b96c8ac44610af8feebb0237bcc1d7481224c3f318774",
+      "kmarkdown.node": "d83447c7d75ad882a7b5c69551e0398b646eed953f60c65b95c2cd4cce76947c",
+      "kook_memory_utility.node": "7124abbdeb3d97ae3b6535b8fe73a895383687f8b19ed723a9b2019814c4236b",
+      "kook_windows_helper.node": "cf04b5836f45c8d3c21ab5b5d6178d39b349b390ac9bfe3b6c37c74e7f81b4cb",
+      "kookadmin.exe": "8ca878c3a058efbd329cb41c292fbc145acb2863b76191dca765d23e24055a1a",
+      "libagora_audio_processing.dll": "73e46b965beaf48851f48e40a5c44d8e9a362ae597dc6b74901987ca3b578b4b,86a676639f240a98edee20233b5c498a58999087f8b5e667a49191092600942d",
+      "libagora_content_inspect_extension.dll": "f99fff7efc55d7cf3be1505a490024cd10d607a410f4fe72f519a6bd561e077e",
+      "libagora_face_capture_extension.dll": "3bd97ca1a0557fef1bb59dacc5fd0734ee95d6eb6841d3176607a84d4cb93d47",
+      "libagora_ffmpeg.dll": "643da22dd08c12a34ead43981e27c84210eee9d42b55efed54ec538a4449b4bf",
+      "libagora_lip_sync_extension.dll": "0b04ce0b14ef5e31300c8dc913485936427e93995f15981daa8bd9d7ff3e4205",
+      "libagora_screen_capture_extension.dll": "ad6cc3b643523c38d4fcf1d1efbbc138499cfb6a8af9418a8199bad24ab50769",
+      "libagora_video_av1_encoder_extension.dll": "4e3807b8b7dc219b81885d696e9759339d27de87802731097521ba8a367dd46d",
+      "libagora_video_encoder_extension.dll": "30c32bb5b595aff979f9b97f79b54646bd3c4983d79ce7afa150e31e9effe860",
+      "libagora-core.dll": "c02e2e92cc43e3fab4534d0fed9a4549a109d58908dead37124f0d4ea9081de9,dc90fbe327a61bba28eb18f89e184e5e70ff69939ed0788080b4f4f84b8072c4",
+      "libagora-fdkaac.dll": "b1d0efd7c8dc45381148e099a99aeda25431a921372adda2342468e713cb3116",
+      "libagora-soundtouch.dll": "c6c182b39a52a41ee36c47005e957b216745b8699a97bd982a0a64dd86990f12",
+      "libagora-wgc.dll": "0aae521c4dc20eb5a612c76d5327939d41b77f98e777c4c9a7a2a6de9a3a81e9",
+      "libaosl.dll": "2f00a89ad9968fe3cc331b30d3641a1058e11231d3adf09519234c4fba9dfa78",
+      "libegl.dll": "de7831e01b2331c67334784fff9ba6c614f883e41bba85bf44e134c7f18c07c8",
+      "libglesv2.dll": "05c841e4bf59a298dcabb8ecf5fbb4df2539fc242db96a1b2a15b374ded003ed",
+      "libx264-164.dll": "e5c406d6f762dab6d38d4cdac813c489d614207eebedd61274625a97d08ced86,ed9dbff125980b9df083d847281986d72278cf13a578389ac3bff8b3f6bc5031",
+      "node_sqlite3.node": "091c72e2a67531ce2ae77127cab8a3b8e02545656cc870cc2be4733de8d045d4,68bfac18ab38210520d842376ae5a1124b6c218daf538913067ca9551e6d7814",
+      "openh264-4.dll": "52e3bcc47d8eb414e52358d2daebdd019e439bcd30535b2ecf9531ea17522531",
+      "process_windows.node": "f4c315ca1b6acbf7b590538ea4146466f0a6f18d78a0bd4424f839bffcb1facd",
+      "rtcffmpeg.dll": "8a548a50de8d9b81469492297799b91e3f85eb1a018f4af84b5314f87b8a8f0f",
+      "scd.dll": "0f2da5af4a4c2d453e127694836a46eb1302f0344636646a4571fc492c7ef69e,c1c9542a99d8f0ac80b24ddfbe87a9cbd3818e848e07e80ec2e8ecd4a2073038,cbafaa5bd2f0deaae62ed8ba23bd565694e090c1ef16489b4fda8fb38440f8d3",
+      "screenshot.node": "628c1cbef45a226db715e7f61d3256d90370af64ee3ecd13450276684c9b9f46",
+      "vcomp140.dll": "e36a5c5e329bc7af35d4faa610a29aeee826a7810e06712f0f54e9b2cfe6a728",
+      "vcruntime140.dll": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+      "video_dec.dll": "2ea7111cb0e331fc14939305a1c583d729752c9ca40b7422f8d9fb0049dbe639",
+      "video_enc.dll": "7e1c01d1a195cc43bad674142795cd987e91ca0871991c63622872cd8c9f8738",
+      "volcenginertc.dll": "8982619ace76f20322b80a2b89247658fba43bd4b65124793949ab299cc8bd49",
+      "volume_controller.node": "6b69179362af663f9f3652a08026aa86d6c8d0c609a19bf48f695b16fb6c4b22",
+      "vtrx.node": "af72ada94bac1672169f74a23826004e7a61a804a512d7b14899f04cd999c86a",
+      "windows_helper.node": "7154bb56fc5d63caf582cfc0ef43f3794ef05dcbecdb2a6e8590e65a5cf9ec34",
+      "xunyou.node": "54d4edcfd1e8ec79e4f6d6537df9ea58aa794ba070cc0e907627232e2c62386d",
+      "xunyoucall3.dll": "0159394647722b9b221c203d76074f615776413f5c8af79c838acc50064f12e4"
+    }
+  },
+  "unavailable": 2
+}

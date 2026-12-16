@@ -16,6 +16,7 @@ function plan(bundle,asset,opt){
       scripts.set(f,s);callCount+=(s.match(/\.writeXlog(?:List|CDN|ErrorCDN)?\s*\(/g)||[]).length;
       const has=(...w)=>w.every(x=>s.includes(x));
       const tests={logger:has('writeXlogList','writeXlogErrorCDN','errorlog.kookapp.com.cn/e.gif','experience.kookapp.com.cn/e.gif'),
+        roster:sha===known113&&has('this.resetGuildMuteInfo(','getGuildInfoRequest','newActions.guildUser.addGuild'),
         main:has('set_sentry_userinfo','getServerSentryUrl','window.loggerSdk','installLogging'),
         batch:has('webLogUploadUrl','openLogLoop','processLocalStorageLogs'),sentry:has('getServerSentryUrl','GlobalHandlers','dsn:')&&!has('set_sentry_userinfo'),
         boot:has('isRelaunchProactiveUpdate','[CheckUpdate] 开始检查更新','getUpdateVersion'),
@@ -27,6 +28,8 @@ function plan(bundle,asset,opt){
   for(const name of ['boot','background','main',...(opt.diagnostics?['sentry','batch']:[])])check(roles[name]?.length===1,`模块 ${name} 未能唯一定位，候选 ${roles[name]?.length||0}`);
   check(roles.detect?.includes(roles.main[0]),'Web 更新入口变化');
   if(opt.diagnostics)check(roles.logger?.includes(roles.main[0]),'日志入口已变化');
+  if(sha===known113)check(roles.roster?.length===1,'语音列表模块定位异常');
+  else warnings.push('当前版本未验证语音成员补查，保留原逻辑。');
   const fields={};
   function set(k,body,role){
     check(entries.has(k)&&!changes.has(k),'重复修改或缺失文件 '+k);

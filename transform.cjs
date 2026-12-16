@@ -25,6 +25,30 @@ function editJs(source,file,opt,roles,counts){
   const around=(word,condition)=>{let node=paths(word).find(condition);check(node,'无法确认 '+word+' 的结构：'+file);return node};
   const unit=(word)=>around(word,fn);
   const unique=(word)=>{check(source.indexOf(word)===source.lastIndexOf(word),'重复特征 '+word+'：'+file);return paths(word)};
+  if(roles.has('roster')){
+    // Only enabled for the reviewed 0.113.0 archive. Module 84540 exports both stores.
+    const key='this.resetGuildMuteInfo(t)';
+    unique(key);
+    check(source.includes('a=i(84540)')&&source.includes('a.newActions.guildUser.addGuild('),'成员存储接口变化');
+    const call=around(key,n=>n.type==='CallExpression'&&src(n)===key);
+    replace(call,`((async (id,guild)=>{
+      if(!id||!guild||guild.guest||guild.type==3||String(guild.id)!==String(id))return;
+      const empty=()=>this.currentGuildId===id&&this.isActive(id)&&
+        !Object.values(a.newStore.getState().guildUser.guildMap[id]?.channelLinkUserMap||{}).some(ids=>ids?.length);
+      await new Promise(resolve=>setTimeout(resolve,1400));
+      if(!empty()||this.__klRosterPending===id)return;
+      this.__klRosterPending=id;
+      try{
+        const fresh=await this.getGuildInfoRequest(id);
+        if(!empty()||!fresh||fresh.guest||String(fresh.id)!==String(id)||!Array.isArray(fresh.channels))return;
+        const populated=c=>c?.type==2&&Array.isArray(c.users)&&c.users.length;
+        if(fresh.channels.some(c=>populated(c)||c?.channels?.some(populated))){
+          a.newActions.guildUser.addGuild(fresh);
+          window.__KOOK_LITE_3__?.count('roster-restored');
+        }
+      }finally{if(this.__klRosterPending===id)this.__klRosterPending=null}
+    })(t,e).catch(()=>window.__KOOK_LITE_3__?.count('roster-error')),${key})`,'roster.retry');
+  }
   if(roles.has('logger')&&opt.diagnostics){
     const body=around('errorlog.kookapp.com.cn/e.gif',n=>n.type==='ClassBody');
     check(src(body).includes('experience.kookapp.com.cn/e.gif'),'CDN 日志实现已分离');

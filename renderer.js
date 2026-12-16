@@ -2,7 +2,7 @@ function startPage(opt, decide, localData) {
   if (window.__KOOK_LITE_3__) return;
   const counts = Object.create(null);
   const count = key => { counts[key] = (counts[key] || 0) + 1; };
-  Object.defineProperty(window,'__KOOK_LITE_3__',{value:Object.freeze({version:'4.0',
+  Object.defineProperty(window,'__KOOK_LITE_3__',{value:Object.freeze({version:'4.0.1',
     options:Object.freeze({...opt}), totals:()=>({...counts}), count})});
   const originalFetch = window.fetch;
   if (typeof originalFetch === 'function') {
@@ -60,7 +60,7 @@ function startPage(opt, decide, localData) {
     .channel-list-ad-loading,.sdk-ad-container,[id^="sdk-ad-container-"],.radio-room-ad-banner,
     .discover-corner-ad-patch,.kd-coarse-ad-card,.team-marketing,.team-marketing-tooltip,
     .gdt-ad-clickable-element,.mall-banner-module,.user-setting-mf-invitation-banner,
-    .shop-icon-tooltip-big:has(.team-marketing),.shop-icon-tooltip-small:has(.team-marketing),
+    .shop-icon-tooltip-big,.shop-icon-tooltip-small,
     .audio-center-promotion,[class*="audio-center-promotion-"],.audio-box-container .promotion-info,
     .audio-box-container .promotion-entry,.audio-box-container .promotion-banner,
     .audio-box-container .promotion-task-state,.audio-box-container .promotion-filter-content,

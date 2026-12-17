@@ -15,7 +15,7 @@ function describe(j,ctx){const s=j.summary;
  '运行前请确认客户端来自可信渠道。仅修改本机文件；不保证原生 SDK 或动态内容全面覆盖。'].join('\n')}
 function audit(ctx,source,job,err){
  const file=ctx.mode==='loose'?ctx.old:ctx.prev?path.join(ctx.state,ctx.prev.items[0].initial+'.original'):ctx.asar;
- const parts=['# KOOK Lite 4.0.1 · 只读兼容报告','',job?'## 生成成功，尚未写入':'## 不可自动适配，已停止','',job?describe(job,ctx):String(err?.message||err),''];
+ const parts=['# KOOK Lite 4.0.2 · 只读兼容报告','',job?'## 生成成功，尚未写入':'## 不可自动适配，已停止','',job?describe(job,ctx):String(err?.message||err),''];
  if(job){parts.push('','| 目标 | 文件 |','|---|---|',...job.summary.report.map(r=>`| ${r.role} | ${review.join([r.file])} |`),'',`修改点：${Object.keys(job.summary.counts).join('、')}`,'')}
  try{const b=review.scan(file,ctx.res);check(b.sha===source.sha,'扫描期间文件变化');parts.push(review.report(baseline,b))}catch(e){parts.push('包差异检查不完整：'+e.message)}
  try{parts.push(cacheReview.compare(remote,cacheReview.scanCache()))}catch(e){parts.push('远程缓存快照不可用：'+e.message)}
@@ -24,10 +24,10 @@ function audit(ctx,source,job,err){
 function argsOf(args){let cfg={action:args.shift()||'menu',root:defaultRoot};while(args.length){const key=args.shift();check(['--root','--approve','--out','--options'].includes(key)&&args.length,'未知或缺少参数：'+key);cfg[key.slice(2)]=args.shift()}return cfg}
 async function run(){
  const cfg=argsOf(process.argv.slice(2)),menu=cfg.action==='menu';
- if(['-h','--help','help'].includes(cfg.action))return console.log('KOOK Lite 4.0.1  |  scan / apply / status / restore  [--root 安装目录] [--out 新报告.md] [--options 选项.json] [--approve 原包SHA256]');
+ if(['-h','--help','help'].includes(cfg.action))return console.log('KOOK Lite 4.0.2  |  scan / apply / status / restore  [--root 安装目录] [--out 新报告.md] [--options 选项.json] [--approve 原包SHA256]');
  let rl;if(menu){if(!process.stdin.isTTY){cfg.action='scan'}else{rl=tty.createInterface({input:process.stdin,output:process.stdout})}}
  try{
-  console.log('KOOK Lite 4.0.1  |  Windows x64  |  离线动态适配');
+  console.log('KOOK Lite 4.0.2  |  Windows x64  |  离线动态适配');
   if(rl){const p=(await rl.question('KOOK 安装目录 [回车使用 E:\\KOOK，可拖入文件夹]：')).trim();if(p)cfg.root=p.replace(/^"(.*)"$/,'$1');
    const op=(await rl.question('1 检查并生成报告   2 检查并应用   3 查看状态   4 回滚   0 退出\n选择 [1]：')).trim()||'1';if(op==='0')return;
    cfg.action=({1:'scan',2:'apply',3:'status',4:'restore'})[op];}

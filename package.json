@@ -1,6 +1,6 @@
 {
   "name": "kook-lite-patch",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "private": true,
   "description": "KOOK Windows 客户端精简补丁",
   "scripts": {

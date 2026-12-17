@@ -1,8 +1,44 @@
+// Filter only the voice panel's own Rspack queue, before its runtime consumes chunks.
+function disableVoiceSurvey(host, count) {
+  const queue=host.rspackChunkvoice_panel_v5 ||= [];
+  if(!Array.isArray(queue))return;
+  function filter(chunk){
+    const modules=chunk?.[1];
+    if(!modules || typeof modules!=='object')return;
+    for(const [id,factory] of Object.entries(modules)){
+      if(typeof factory!=='function')continue;
+      const code=Function.prototype.toString.call(factory);
+      if(!code.includes('/api/v2/qos/voice'))continue;
+      const listener=code.includes('voice.room.left') && code.includes('modal/voice_panel/QosSurvey');
+      const view=code.includes('voice-qos-survey-mask') && code.includes('voice_qualitytitle');
+      if(!listener&&!view)continue;
+      // Require a single named export for the listener or a single default component.
+      const key=code.match(/\.d\(\w+,\{(\w+):\(\)=>\w+\}\)/)?.[1];
+      if(!key || (listener ? key==='default' : key!=='default') || (code.match(/\.d\(/g)||[]).length!==1)continue;
+      modules[id]=function(module,exports,require){
+        const stub=listener ? ()=>()=>{} : ()=>null;
+        if(view)require.r(exports);
+        require.d(exports,{[key]:()=>stub});
+      };
+      count(listener?'survey-listener-disabled':'survey-view-disabled');
+    }
+  }
+  queue.forEach(filter);
+  // Rspack saves the previous push and replaces it. Capture each delegate separately.
+  const wrap=next=>function(...chunks){
+    for(const chunk of chunks)filter(chunk);
+    return Reflect.apply(next,this,chunks);
+  };
+  let push=wrap(queue.push);
+  Object.defineProperty(queue,'push',{configurable:true,get:()=>push,set(next){push=wrap(next)}});
+}
+
 function startPage(opt, decide, localData) {
   if (window.__KOOK_LITE_3__) return;
   const counts = Object.create(null);
   const count = key => { counts[key] = (counts[key] || 0) + 1; };
-  Object.defineProperty(window,'__KOOK_LITE_3__',{value:Object.freeze({version:'4.0.1',
+  if(opt.disableVoiceSurvey)try{disableVoiceSurvey(window,count)}catch{count('survey-init-error')}
+  Object.defineProperty(window,'__KOOK_LITE_3__',{value:Object.freeze({version:'4.0.2',
     options:Object.freeze({...opt}), totals:()=>({...counts}), count})});
   const originalFetch = window.fetch;
   if (typeof originalFetch === 'function') {
@@ -45,7 +81,7 @@ function startPage(opt, decide, localData) {
   }
   const style = document.createElement('style');
   style.dataset.kookLite='3';
-  style.textContent = (opt.partners ? `
+  style.textContent = (opt.disableVoiceSurvey ? '.voice-qos-survey-mask,.voice-qos-survey{display:none!important}' : '') + (opt.partners ? `
     .bar-kook-booster,.kook-booster-bar,.accelerator-promotion,.team-marketing,.team-marketing-tooltip,
     .app-tool-item:has(.accelerator-logo),.app-tool-item:has(.xunyou),.app-tool-item:has(.booster-icon),
     #discover-page .partnership-area,#discover-page .partner-area,.discover-page .partnership-area,

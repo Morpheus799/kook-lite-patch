@@ -28,9 +28,7 @@ function decide(input, method, base, opt) {
     if (path === '/api/v2/game/extra-status-switch' && verb === 'POST') return 'presence';
   }
   if (opt.diagnostics && path === '/api/v3/qos/experience' && verb === 'POST') return 'qos';
-  // The voice survey auto-submits a default rating on unmount. Suppress the
-  // invitation, but leave explicit submissions and all media control untouched.
-  if (opt.diagnostics && path === '/api/v2/qos/voice' && verb === 'GET') return 'voice-survey';
+  if (opt.disableVoiceSurvey && path === '/api/v2/qos/voice' && ['GET','POST'].includes(verb)) return 'voice-survey';
   if (opt.ads && verb === 'GET') {
     if (path === '/api/v3/ad/list') return 'goods';
     if (path === '/api/v3/ad-placement/list') return 'placement';

@@ -12,6 +12,33 @@ const defaults = require('../options.json');
 const source = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const decide = vm.runInNewContext(source('policy.js') + '\ndecide', {URL});
 
+test('voice survey is disabled before subscription, without affecting other room listeners', () => {
+  const host={}, counts=[];
+  vm.runInNewContext(source('renderer.js')+'\ndisableVoiceSurvey')(host,k=>counts.push(k));
+  const queue=host.rspackChunkvoice_panel_v5, prior=queue.push.bind(queue);
+  const modules={};
+  queue.push=chunk=>{Object.assign(modules,chunk[1]);return prior(chunk)};
+  function normal(){return 'voice.room.left'}
+  queue.push([[1],{
+    21(e,n,t){t.d(n,{D:()=>l});function l(){return ['voice.room.left','/api/v2/qos/voice','modal/voice_panel/QosSurvey']}},
+    22(e,n,t){t.d(n,{default:()=>d});function d(){return ['voice-qos-survey-mask','voice_qualitytitle','/api/v2/qos/voice']}},
+    23:normal
+  }]);
+  assert.equal(modules[23],normal);
+  const exports={},runtime={r(){},d(o,defs){for(const k in defs)o[k]=defs[k]()}};
+  modules[21]({},exports,runtime);
+  modules[22]({},exports,runtime);
+  assert.equal(exports.D()(),undefined);
+  assert.equal(exports.default(),null);
+  assert.equal(counts.length,2);
+  for(const verb of ['GET','POST']){
+    const base='https://www.kookapp.cn/';
+    assert.equal(decide('/api/v2/qos/voice?x=1',verb,base,defaults),'voice-survey');
+    assert.equal(decide('/api/v2/qos/voice',verb,base,{...defaults,disableVoiceSurvey:false}),'');
+    assert.equal(decide('/api/v2/qos/voice-test',verb,base,defaults),'');
+  }
+});
+
 test('all embedded scripts parse without the desktop client', () => {
   for (const file of ['renderer.js','main.js','local-modules.js','update-controls.js','policy.js']) {
     new vm.Script(source(file), {filename:file});

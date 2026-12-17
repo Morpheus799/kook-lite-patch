@@ -1,5 +1,6 @@
 {
   "ads": true,
+  "disableVoiceSurvey": true,
   "partners": true,
   "diagnostics": true,
   "hardwareSurvey": true,
